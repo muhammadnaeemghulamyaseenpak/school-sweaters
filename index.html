@@ -1,224 +1,359 @@
+<!-- https://school-sweaters.vercel.app/
+https://script.google.com/macros/s/AKfycbxY4RSjMKcvu85xFH6nzuCUtCc2G44i92Ru-KJdg2jNW5tZfzeWHCCeG4YTpDW9et_5HQ/exec -->
+
+
 <!DOCTYPE html>
 <html lang="ur">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Winter School Uniform Sweaters | OnlineLenaHai</title>
+  <title>Winter School Uniform Sweaters | OnlineLenaHai.com</title>
+
+  <!-- Meta (Facebook) Pixel Code -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1590529212374731'); // <-- Apni 15-16 hindson ki Meta Pixel ID yahan likhein
+    fbq('track', 'PageView');
+  </script>
+
   <style>
-    :root { --navy: #14213d; --gold: #fca311; --red: #d90429; --bg: #f4f6f9; --green: #2a9d8f; }
+    :root { --brand: #65a30d; --brand-dark: #4d7c0f; --navy: #0f172a; --accent: #e11d48; --bg: #f8fafc; --border: #e2e8f0; --muted: #64748b; }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: #222; line-height: 1.5; }
-    .container { max-width: 560px; margin: 0 auto; background: #fff; box-shadow: 0 0 25px rgba(0,0,0,0.07); padding-bottom: 30px; }
-    .top-bar { background: var(--navy); color: #fff; text-align: center; padding: 8px; font-size: 13px; font-weight: 600; }
-    header { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-bottom: 1px solid #eee; }
-    .brand { font-size: 20px; font-weight: 800; color: var(--navy); }
-    .cod-badge { background: #e8f5e9; color: #2e7d32; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 700; }
+    body { background: #eef2f6; color: var(--navy); line-height: 1.5; }
+    .wrapper { max-width: 500px; margin: 0 auto; background: #fff; min-height: 100vh; box-shadow: 0 10px 40px rgba(0,0,0,0.06); padding-bottom: 95px; }
+    .top-bar { background: var(--navy); color: #fff; text-align: center; padding: 8px 12px; font-size: 12px; font-weight: 700; }
+    .top-bar span { color: #fde047; }
+    .header { display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; border-bottom: 1px solid var(--border); position: sticky; top: 0; background: rgba(255,255,255,0.96); backdrop-filter: blur(8px); z-index: 30; }
+    .header img { height: 36px; width: auto; display: block; }
+    .cod-tag { background: #f0fdf4; color: var(--brand-dark); border: 1px solid #bbf7d0; padding: 4px 10px; border-radius: 20px; font-size: 11.5px; font-weight: 700; }
     .hero-img { width: 100%; display: block; object-fit: cover; }
-    .section { padding: 16px; }
-    h1 { font-size: 21px; color: var(--navy); text-align: center; margin-bottom: 6px; }
-    .sub-text { text-align: center; font-size: 14px; color: #555; margin-bottom: 16px; }
-
-    /* Category Buttons */
-    .cat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
-    .cat-btn { padding: 14px 10px; border: 2px solid var(--navy); background: #fff; color: var(--navy); border-radius: 12px; font-size: 16px; font-weight: 800; cursor: pointer; transition: 0.2s; text-align: center; }
-    .cat-btn span { display: block; font-size: 12px; font-weight: 500; margin-top: 2px; }
-    .cat-btn.active { background: var(--navy); color: #fff; box-shadow: 0 4px 12px rgba(20,33,61,0.25); }
-
-    /* Dynamic Product Showcase */
-    .showcase { display: none; border-top: 2px dashed #e0e0e0; padding-top: 16px; animation: fadeIn 0.3s ease; }
-    .showcase.visible { display: block; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-
-    .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
-    .gallery img { width: 100%; border-radius: 10px; border: 1px solid #eee; aspect-ratio: 1/1; object-fit: cover; }
-
-    .price-box { background: #fff8eb; border: 1px solid #ffe0a3; padding: 10px 14px; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-    .price-now { font-size: 24px; font-weight: 800; color: var(--red); }
-    .price-old { text-decoration: line-through; color: #888; font-size: 15px; margin-left: 6px; }
-
-    /* Swatches & Sizes */
-    .label-title { font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 8px; display: block; }
-    .swatches { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-    .swatch { padding: 8px 12px; border: 1.5px solid #ccc; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 6px; background: #fff; }
-    .swatch.selected { border-color: var(--navy); background: #eef2ff; }
-    .dot { width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.2); display: inline-block; }
-
-    .sizes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 18px; }
-    .size-btn { padding: 9px 6px; border: 1.5px solid #ccc; border-radius: 8px; background: #fff; font-size: 13px; font-weight: 700; cursor: pointer; text-align: center; }
-    .size-btn.selected { border-color: var(--navy); background: var(--navy); color: #fff; }
-
-    /* Form */
-    .order-card { background: #f9fafb; border: 2px solid var(--navy); border-radius: 12px; padding: 16px; }
-    .order-card h2 { font-size: 18px; color: var(--navy); margin-bottom: 12px; text-align: center; }
-    .summary-pill { background: #e0e7ff; color: var(--navy); padding: 8px 12px; border-radius: 8px; font-size: 13px; font-weight: 700; margin-bottom: 12px; text-align: center; }
-    .form-group { margin-bottom: 11px; }
-    input, textarea, select { width: 100%; padding: 11px; border: 1px solid #ccc; border-radius: 8px; font-size: 15px; background: #fff; }
-    .submit-btn { width: 100%; background: var(--red); color: #fff; border: none; padding: 15px; border-radius: 10px; font-size: 17px; font-weight: 800; cursor: pointer; margin-top: 6px; }
-    #successBox { display: none; background: #d4edda; color: #155724; padding: 16px; border-radius: 10px; text-align: center; font-weight: 700; margin-top: 12px; }
+    .pad { padding: 18px; }
+    .rating { font-size: 13px; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
+    .rating span { color: #f59e0b; }
+    h1 { font-size: 22px; font-weight: 800; line-height: 1.25; margin-bottom: 6px; }
+    .subtitle { font-size: 13.5px; color: var(--muted); margin-bottom: 16px; }
+    .trust-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 18px; }
+    .trust-card { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 9px 6px; text-align: center; font-size: 11px; font-weight: 700; }
+    .sec-label { font-size: 13px; font-weight: 800; color: var(--navy); margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+    .gender-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+    .gender-btn { border: 2px solid var(--border); background: #fff; border-radius: 12px; padding: 12px 10px; text-align: center; cursor: pointer; transition: 0.2s; }
+    .gender-btn.active { border-color: var(--brand); background: #f7fee7; box-shadow: 0 4px 12px rgba(101,163,13,0.15); }
+    .gender-btn h3 { font-size: 15px; font-weight: 800; margin-top: 3px; }
+    .gender-btn p { font-size: 11px; color: var(--muted); }
+    .cat-preview { width: 100%; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 14px; display: block; }
+    .colors { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 16px; }
+    .color-btn { border: 1.5px solid var(--border); border-radius: 10px; padding: 9px 10px; font-size: 12.5px; font-weight: 700; display: flex; align-items: center; gap: 8px; cursor: pointer; background: #fff; }
+    .color-btn.selected { border-color: var(--brand); background: #f7fee7; }
+    .dot { width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.2); flex-shrink: 0; }
+    .sizes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
+    .size-btn { border: 1.5px solid var(--border); border-radius: 10px; padding: 9px 6px; text-align: center; cursor: pointer; background: #fff; }
+    .size-btn strong { display: block; font-size: 14px; }
+    .size-btn span { display: block; font-size: 11px; color: var(--muted); }
+    .size-btn small { display: block; font-size: 11px; font-weight: 800; color: var(--brand-dark); margin-top: 2px; }
+    .size-btn.selected { border-color: var(--brand); background: #f7fee7; }
+    .btn-add-cart { width: 100%; background: var(--navy); color: #fff; border: none; padding: 13px; border-radius: 10px; font-size: 14.5px; font-weight: 800; cursor: pointer; margin-bottom: 18px; transition: 0.2s; }
+    .btn-add-cart:hover { background: #1e293b; }
+    .cart-box { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 14px; margin-bottom: 16px; }
+    .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px dashed #cbd5e1; font-size: 13px; }
+    .cart-item:last-child { border-bottom: none; }
+    .del-btn { background: #fee2e2; color: #dc2626; border: none; padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .bill-total { display: flex; justify-content: space-between; padding-top: 10px; margin-top: 6px; border-top: 1.5px solid #cbd5e1; font-weight: 800; font-size: 15.5px; }
+    .form-card { border: 2px solid var(--brand); border-radius: 14px; padding: 16px; background: #fff; }
+    .inp { width: 100%; padding: 11px 12px; border: 1px solid #cbd5e1; border-radius: 9px; font-size: 14px; margin-bottom: 10px; }
+    .btn-submit { width: 100%; background: var(--brand); color: #fff; border: none; padding: 15px; border-radius: 10px; font-size: 16px; font-weight: 800; cursor: pointer; box-shadow: 0 6px 16px rgba(101,163,13,0.3); }
+    .success-box { display: none; background: #f0fdf4; border: 1.5px solid #22c55e; color: #166534; padding: 16px; border-radius: 10px; font-size: 13.5px; line-height: 1.6; }
+    .sec-divider { border-top: 6px solid #f1f5f9; padding: 20px 18px; }
+    .review-item { border-bottom: 1px solid var(--border); padding: 11px 0; font-size: 13px; }
+    details { border: 1px solid var(--border); border-radius: 8px; padding: 11px; margin-bottom: 8px; font-size: 13px; }
+    summary { font-weight: 700; cursor: pointer; }
+    .wa-float { position: fixed; bottom: 72px; right: 16px; z-index: 40; display: flex; flex-direction: column; align-items: flex-end; text-decoration: none; }
+    .wa-bubble { position: relative; background: #fff; color: #0f172a; padding: 10px 18px; border-radius: 999px; font-size: 13.5px; font-weight: 700; border: 1.5px solid #25d366; box-shadow: 0 4px 15px rgba(0,0,0,0.08); margin-bottom: 10px; }
+    .wa-bubble::after { content: ""; position: absolute; bottom: -7px; right: 22px; width: 11px; height: 11px; background: #fff; border-right: 1.5px solid #25d366; border-bottom: 1.5px solid #25d366; transform: rotate(45deg); }
+    .wa-circle { width: 52px; height: 52px; background: #25d366; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 3px solid #fff; box-shadow: 0 0 0 3px #86efac, 0 6px 16px rgba(37, 211, 102, 0.35); animation: waPulse 1.8s infinite; }
+    .wa-circle svg { transform: scale(1.35); }
+    @keyframes waPulse { 0% { box-shadow: 0 0 0 3px #86efac, 0 0 0 0 rgba(37, 211, 102, 0.5); } 70% { box-shadow: 0 0 0 3px #86efac, 0 0 0 12px rgba(37, 211, 102, 0); } 100% { box-shadow: 0 0 0 3px #86efac, 0 0 0 0 rgba(37, 211, 102, 0); } }
+    .sticky-bar { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 500px; background: #fff; border-top: 1px solid var(--border); padding: 10px 16px; display: flex; justify-content: space-between; align-items: center; z-index: 30; }
+    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); align-items: center; justify-content: center; padding: 16px; z-index: 50; }
+    .modal.open { display: flex; }
+    .modal-card { background: #fff; padding: 20px; border-radius: 12px; max-width: 360px; width: 100%; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
+    th, td { border: 1px solid var(--border); padding: 7px; text-align: center; }
+    th { background: var(--navy); color: #fff; }
   </style>
 </head>
 <body>
-<div class="container">
-  <div class="top-bar">Cash on Delivery All Pakistan | Sizes 10–18 Years</div>
-  <header>
-    <div class="brand">OnlineLenaHai</div>
-    <div class="cod-badge">100% COD</div>
-  </header>
+<div class="wrapper">
+  <div class="top-bar">❄️ Winter School Sale • <span>Ek Hi Delivery Charge (Rs. 250) Mein Multiple Sweaters Mangwayein!</span></div>
 
-  <!-- Main Banner (3rd Image) -->
+  <div class="header">
+    <img src="logo.png" alt="OnlineLenaHai.com" />
+    <div class="cod-tag">✔ Cash on Delivery</div>
+  </div>
+
   <img src="main-banner.png" alt="Winter School Uniform Sweaters" class="hero-img" />
 
-  <div class="section">
-    <h1>Winter School Uniform Sweaters</h1>
-    <p class="sub-text">Apne bache ke liye category select karein (Girls ya Boys):</p>
+<div class="pad">
+    <div class="rating"><span>★★★★★</span> 4.8 (112 Verified Parents Reviews)</div>
+    <h1>Winter School Uniform Sweaters (Girls & Boys)</h1>
+    <p class="subtitle">Ek se zyada bacho ke liye alag-alag size aur color select karke <strong>"List Mein Shamil Karein"</strong> dabayein.</p>
 
-    <!-- Two Category Buttons -->
-    <div class="cat-grid">
-      <button type="button" class="cat-btn" id="btnGirls" onclick="selectCategory('Girls')">
-        Girls Sweater
-        <span>Front Button Cardigan</span>
-      </button>
-      <button type="button" class="cat-btn" id="btnBoys" onclick="selectCategory('Boys')">
-        Boys Sweater
-        <span>Classic V-Neck Knit</span>
-      </button>
+    <div class="trust-strip">
+      <div class="trust-card">💵 Cash on Delivery</div>
+      <div class="trust-card">🚚 Rs. 250 Flat Delivery</div>
+      <div class="trust-card">🔄 5-Day Size Exchange</div>
     </div>
 
-    <!-- Dynamic Showcase Area -->
-    <div id="productSection" class="showcase">
-      <div class="gallery">
-        <img id="imgBanner" src="girls-banner.png" alt="Uniform Banner" />
-        <img id="imgSingle" src="girls-white.png" alt="Single Sweater" />
+    <div class="sec-label"><span>1. Category Select Karein:</span></div>
+    <div class="gender-grid">
+      <div class="gender-btn active" id="btnGirls" onclick="selectGender('Girls')">
+        <div style="font-size:24px;">👧</div>
+        <h3>Girls Sweater</h3>
+        <p>Front Button Cardigan</p>
       </div>
-
-      <div class="price-box">
-        <div>
-          <span class="price-now" id="displayPrice">Rs. 1,450</span>
-          <span class="price-old">Rs. 2,200</span>
-        </div>
-        <div style="font-size:12px; font-weight:700; color:var(--green);">+ Free Delivery</div>
-      </div>
-
-      <!-- Color Selection -->
-      <span class="label-title">1. Color Select Karein:</span>
-      <div class="swatches" id="colorOptions">
-        <div class="swatch selected" onclick="pickColor(this, 'Navy Blue')"><span class="dot" style="background:#1b263b;"></span>Navy Blue</div>
-        <div class="swatch" onclick="pickColor(this, 'Maroon')"><span class="dot" style="background:#6a040f;"></span>Maroon</div>
-        <div class="swatch" onclick="pickColor(this, 'Bottle Green')"><span class="dot" style="background:#1b4332;"></span>Green</div>
-        <div class="swatch" onclick="pickColor(this, 'Charcoal Grey')"><span class="dot" style="background:#495057;"></span>Grey</div>
-        <div class="swatch" onclick="pickColor(this, 'Jet Black')"><span class="dot" style="background:#111;"></span>Black</div>
-        <div class="swatch" onclick="pickColor(this, 'Off-White')"><span class="dot" style="background:#f8f9fa;"></span>Off-White</div>
-      </div>
-
-      <!-- Size Selection -->
-      <span class="label-title">2. Umar / Size Select Karein (10–18 Years):</span>
-      <div class="sizes" id="sizeOptions">
-        <button type="button" class="size-btn selected" onclick="pickSize(this, '10-12 Years (S)')">10–12 Yrs</button>
-        <button type="button" class="size-btn" onclick="pickSize(this, '13-15 Years (M)')">13–15 Yrs</button>
-        <button type="button" class="size-btn" onclick="pickSize(this, '16-18 Years (L)')">16–18 Yrs</button>
-      </div>
-
-      <!-- COD Order Form -->
-      <div class="order-card">
-        <h2>Apna Order Confirm Karein</h2>
-        <div class="summary-pill" id="orderSummary">Girls Sweater • Navy Blue • 10-12 Years (S)</div>
-
-        <form id="uniformForm">
-          <div class="form-group">
-            <select id="qtySelect" onchange="updateSummary()">
-              <option value="1 Sweater - Rs. 1,450">Quantity: 1 Sweater (Rs. 1,450)</option>
-              <option value="2 Sweaters - Rs. 2,750">Quantity: 2 Sweaters (Rs. 2,750 - Rs. 150 Bachat)</option>
-              <option value="3 Sweaters - Rs. 3,999">Quantity: 3 Sweaters (Rs. 3,999 - Mega Offer)</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <input type="text" id="custName" placeholder="Pura Naam *" required />
-          </div>
-          <div class="form-group">
-            <input type="tel" id="custPhone" placeholder="Mobile / WhatsApp Number (03XX-XXXXXXX) *" required />
-          </div>
-          <div class="form-group">
-            <input type="text" id="custCity" placeholder="Shehar (City) *" required />
-          </div>
-          <div class="form-group">
-            <textarea id="custAddress" rows="2" placeholder="Mukammal Ghar Ka Pata (Address) *" required></textarea>
-          </div>
-          <button type="submit" class="submit-btn" id="submitBtn">Order Place Karein (Cash on Delivery)</button>
-        </form>
-        <div id="successBox">Shukriya! Aapka order book ho gaya hai. Hamari team jald WhatsApp/Call par confirm karegi.</div>
+      <div class="gender-btn" id="btnBoys" onclick="selectGender('Boys')">
+        <div style="font-size:24px;">👦</div>
+        <h3>Boys Sweater</h3>
+        <p>V-Neck Pullover</p>
       </div>
     </div>
+
+    <img id="catImg" src="girls-banner.png" alt="Selected Uniform" class="cat-preview" />
+
+    <div class="sec-label"><span>2. Color Select Karein:</span></div>
+    <div class="colors">
+      <div class="color-btn selected" onclick="pickColor(this, 'Navy Blue')"><span class="dot" style="background:#1e3a8a;"></span>Navy Blue</div>
+      <div class="color-btn" onclick="pickColor(this, 'Maroon')"><span class="dot" style="background:#7f1d1d;"></span>Maroon</div>
+      <div class="color-btn" onclick="pickColor(this, 'Green')"><span class="dot" style="background:#064e3b;"></span>Green</div>
+      <div class="color-btn" onclick="pickColor(this, 'Grey')"><span class="dot" style="background:#475569;"></span>Grey</div>
+    </div>
+
+    <div class="sec-label">
+      <span>3. Size & Age Select Karein:</span>
+      <span style="color:#2563eb; text-decoration:underline; cursor:pointer; font-size:12px;" onclick="toggleChart(true)">📏 Size Chart</span>
+    </div>
+    <div class="sizes">
+      <div class="size-btn selected" onclick="pickSize(this, '24', '5–6 Yrs', 750)"><strong>Size 24</strong><span>5–6 Yrs</span><small>Rs. 750</small></div>
+      <div class="size-btn" onclick="pickSize(this, '26', '6–7 Yrs', 800)"><strong>Size 26</strong><span>6–7 Yrs</span><small>Rs. 800</small></div>
+      <div class="size-btn" onclick="pickSize(this, '28', '7–8 Yrs', 850)"><strong>Size 28</strong><span>7–8 Yrs</span><small>Rs. 850</small></div>
+      <div class="size-btn" onclick="pickSize(this, '30', '8–9 Yrs', 900)"><strong>Size 30</strong><span>8–9 Yrs</span><small>Rs. 900</small></div>
+      <div class="size-btn" onclick="pickSize(this, '32', '9–10 Yrs', 950)"><strong>Size 32</strong><span>9–10 Yrs</span><small>Rs. 950</small></div>
+    </div>
+
+    <button type="button" class="btn-add-cart" onclick="addToCart()">+ Is Sweater Ko Order List Mein Add Karein (Rs. <span id="curPrice">750</span>)</button>
+
+    <!-- Multi-Item Order Cart -->
+    <div class="cart-box" id="orderBox">
+      <div style="font-size:14px; font-weight:800; margin-bottom:8px; color:var(--navy);">🛒 Aap Ki Selected Items List:</div>
+      <div id="cartList"></div>
+      <div style="display:flex; justify-content:space-between; font-size:12.5px; color:var(--muted); margin-top:8px;">
+        <span>All Pakistan Delivery Charges (Flat):</span><span>Rs. 250</span>
+      </div>
+      <div class="bill-total"><span>Total Cash on Delivery:</span><span id="grandTotal">Rs. 1,000</span></div>
+    </div>
+
+    <div class="form-card">
+      <h3 style="font-size:16px; margin-bottom:12px; text-align:center;">📦 Delivery Details Darj Karein</h3>
+      <form id="orderForm">
+        <input type="text" id="custName" class="inp" placeholder="Pura Naam (Full Name) *" required />
+        <input type="tel" id="custPhone" class="inp" placeholder="Mobile / WhatsApp Number (03XX-XXXXXXX) *" required />
+        <input type="text" id="custCity" class="inp" placeholder="Shehar (City) *" required />
+        <textarea id="custAddress" rows="2" class="inp" placeholder="Mukammal Ghar Ka Pata (House #, Street, Area) *" required></textarea>
+        <button type="submit" class="btn-submit" id="submitBtn">Confirm COD Order — Rs. 1,000</button>
+      </form>
+
+      <div class="success-box" id="successBox">
+        <strong>✅ Shukriya! Aapka Order Receive Ho Gaya Hai.</strong><br>
+        Hamari team aap ke select kiye gaye sizes aur colors ka stock check karke jald WhatsApp/Call par confirm karegi. <em>(Agar kisi size ka stock khatam ho gaya ho to hamara numainda aap ko foran aagah kar dega.)</em>
+      </div>
+    </div>
+  </div>
+
+
+
+
+
+  <div class="sec-divider">
+    <h3 style="font-size:17px; margin-bottom:6px;">Customer Reviews (112)</h3>
+    <div class="review-item">
+      <div style="color:#f59e0b; font-size:12px;">★★★★★ <span style="color:var(--brand-dark); font-weight:700;">Verified Purchase</span></div>
+      <strong>Saima Tariq — Lahore</strong>
+      <p style="color:var(--muted); margin-top:2px;">"Beti ke liye Navy Blue Size 28 aur bete ke liye Grey Size 30 ek hi delivery charge mein mangwaya. Fitting zabardast hai!"</p>
+    </div>
+    <div class="review-item">
+      <div style="color:#f59e0b; font-size:12px;">★★★★★ <span style="color:var(--brand-dark); font-weight:700;">Verified Purchase</span></div>
+      <strong>Kamran Siddiqui — Karachi</strong>
+      <p style="color:var(--muted); margin-top:2px;">"2 din mein Leopards Courier se parcel mil gaya. Reasonable price mein bohot achi quality hai."</p>
+    </div>
+  </div>
+
+  <div class="sec-divider">
+    <h3 style="font-size:17px; margin-bottom:10px;">FAQs (Aam Sawalat)</h3>
+    <details>
+      <summary>Kya ek hi order mein Girls aur Boys dono ke sweaters mangwa sakte hain?</summary>
+      <p style="margin-top:6px; color:var(--muted);">Ji bilkul! Upar se pehle ek sweater select karke "+ Order List Mein Add Karein" dabayein, phir doosra select karke add karein. Delivery charge sirf ek hi baar (Rs. 250) lagega.</p>
+    </details>
+    <details>
+      <summary>Agar size chota ya bara ho jaye to kya exchange ho sakta hai?</summary>
+      <p style="margin-top:6px; color:var(--muted);">Ji haan, parcel milne ke 5 din ke andar WhatsApp par rabta karke size exchange karwa sakte hain.</p>
+    </details>
+  </div>
+
+  <div style="background:var(--navy); color:#cbd5e1; text-align:center; padding:20px; font-size:12px;">
+    <strong style="color:#fff;">OnlineLenaHai.com</strong> • Karachi, Pakistan<br>
+    Customer Support WhatsApp: 0304-4152786
+  </div>
+</div>
+
+<!-- Floating WhatsApp Button -->
+<a href="#" onclick="openWhatsApp(event)" class="wa-float" aria-label="Order and Confirm on WhatsApp">
+  <span class="wa-bubble">Order and Confirm on WhatsApp</span>
+  <div class="wa-circle">
+    <svg width="36" height="36" viewBox="0 0 24 24" fill="#fff"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+  </div>
+</a>
+
+<div class="sticky-bar">
+  <div>
+    <div style="font-size:11px; color:var(--muted);">Total (Incl. Rs. 250 Delivery)</div>
+    <div id="bottomTotal" style="font-size:18px; font-weight:800; color:var(--navy);">Rs. 1,000</div>
+  </div>
+  <a href="#orderBox" style="background:var(--brand); color:#fff; text-decoration:none; padding:10px 18px; border-radius:8px; font-weight:700; font-size:14px;">Checkout (<span id="itemCount">1</span>)</a>
+</div>
+
+<div class="modal" id="chartModal" onclick="toggleChart(false)">
+  <div class="modal-card" onclick="event.stopPropagation()">
+    <h3 style="font-size:16px;">School Sweater Size & Price Chart</h3>
+    <table>
+      <tr><th>Size</th><th>Age Group</th><th>Price</th></tr>
+      <tr><td><strong>24</strong></td><td>5 to 6 Years</td><td>Rs. 750</td></tr>
+      <tr><td><strong>26</strong></td><td>6 to 7 Years</td><td>Rs. 800</td></tr>
+      <tr><td><strong>28</strong></td><td>7 to 8 Years</td><td>Rs. 850</td></tr>
+      <tr><td><strong>30</strong></td><td>8 to 9 Years</td><td>Rs. 900</td></tr>
+      <tr><td><strong>32</strong></td><td>9 to 10 Years</td><td>Rs. 950</td></tr>
+    </table>
+    <button onclick="toggleChart(false)" style="margin-top:12px; width:100%; padding:9px; background:var(--navy); color:#fff; border:none; border-radius:8px; font-weight:700; cursor:pointer;">Close</button>
   </div>
 </div>
 
 <script>
-  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxY4RSjMKcvu85xFH6nzuCUtCc2G44i92Ru-KJdg2jNW5tZfzeWHCCeG4YTpDW9et_5HQ/exec";
+  const SCRIPT_URL = "https://google.com";
+  const WHATSAPP_NUM = "923044152786";
+  const DELIVERY_FEE = 250;
 
-  let selectedCat = "Girls";
-  let selectedColor = "Navy Blue";
-  let selectedSize = "10-12 Years (S)";
+  let current = { gender: "Girls", color: "Navy Blue", size: "24", age: "5–6 Yrs", price: 750 };
+  let cart = [{ gender: "Girls", color: "Navy Blue", size: "24", age: "5–6 Yrs", price: 750 }];
 
-  function selectCategory(cat) {
-    selectedCat = cat;
-    document.getElementById('btnGirls').classList.toggle('active', cat === 'Girls');
-    document.getElementById('btnBoys').classList.toggle('active', cat === 'Boys');
+  function selectGender(g) {
+    current.gender = g;
+    document.getElementById('btnGirls').classList.toggle('active', g === 'Girls');
+    document.getElementById('btnBoys').classList.toggle('active', g === 'Boys');
+    document.getElementById('catImg').src = (g === 'Girls') ? 'girls-banner.png' : 'boys-banner.png';
+  }
 
-    const section = document.getElementById('productSection');
-    section.classList.add('visible');
+  function pickColor(el, c) {
+    document.querySelectorAll('.color-btn').forEach(b => b.classList.remove('selected'));
+    el.classList.add('selected');
+    current.color = c;
+  }
 
-    if (cat === 'Girls') {
-      document.getElementById('imgBanner').src = 'girls-banner.png';
-      document.getElementById('imgSingle').src = 'girls-white.png';
-    } else {document.getElementById('imgBanner').src = 'boys-banner.png';
-document.getElementById('imgSingle').src = 'boys-white.png';
-}
-updateSummary();
-section.scrollIntoView({ behavior: 'smooth', block: 'start' });
-}
-function pickColor(el, color) {
-document.querySelectorAll('.swatch').forEach(s => s.classList.remove('selected'));
-el.classList.add('selected');
-selectedColor = color;
-updateSummary();
-}
-function pickSize(el, size) {
-document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('selected'));
-el.classList.add('selected');
-selectedSize = size;
-updateSummary();
-}
-function updateSummary() {
-const qty = document.getElementById('qtySelect').value;
-document.getElementById('orderSummary').innerText =
-selectedCat + " Sweater • " + selectedColor + " • " + selectedSize + " (" + qty + ")";
-}
-document.getElementById('uniformForm').addEventListener('submit', function(e) {
-e.preventDefault();
-const btn = document.getElementById('submitBtn');
-btn.disabled = true;
-btn.innerText = "Order Bheja Ja Raha Hai...";
-const payload = {
-date: new Date().toLocaleString(),
-product: selectedCat + " School Uniform Sweater",
-package: selectedColor + " | " + selectedSize + " | " + document.getElementById('qtySelect').value,
-name: document.getElementById('custName').value,
-phone: document.getElementById('custPhone').value,
-city: document.getElementById('custCity').value,
-address: document.getElementById('custAddress').value
-};
-fetch(SCRIPT_URL, {
-method: "POST",
-mode: "no-cors",
-headers: { "Content-Type": "text/plain;charset=utf-8" },
-body: JSON.stringify(payload)
-}).then(() => {
-document.getElementById('uniformForm').style.display = 'none';
-document.getElementById('successBox').style.display = 'block';
-}).catch(() => {
-btn.disabled = false;
-btn.innerText = "Dobara Koshish Karein";
-});
-});
+  function pickSize(el, s, a, p) {
+    document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('selected'));
+    el.classList.add('selected');
+    current.size = s;
+    current.age = a;
+    current.price = p;
+    document.getElementById('curPrice').innerText = p;
+  }
+
+  function addToCart() {
+    cart.push({ ...current });
+    renderCart();
+    document.getElementById('orderBox').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  function removeItem(idx) {
+    if (cart.length > 1) {
+      cart.splice(idx, 1);
+      renderCart();
+    } else {
+      alert("Kam az kam 1 sweater order mein hona zaroori hai.");
+    }
+  }
+
+  function renderCart() {
+    const listEl = document.getElementById('cartList');
+    let subTotal = 0;
+    listEl.innerHTML = cart.map((item, i) => {
+      subTotal += item.price;
+      return `<div class="cart-item"><div><strong>${i + 1}. ${item.gender} Sweater</strong> (${item.color} • Size ${item.size})</div><div style="display:flex; align-items:center; gap:8px;"><strong>Rs. ${item.price}</strong>${cart.length > 1 ? `<button type="button" class="del-btn" onclick="removeItem(${i})">✕</button>` : ''}</div></div>`;
+    }).join('');
+
+    const grand = subTotal + DELIVERY_FEE;
+    document.getElementById('grandTotal').innerText = `Rs. ${grand.toLocaleString()}`;
+    document.getElementById('bottomTotal').innerText = `Rs. ${grand.toLocaleString()}`;
+    document.getElementById('submitBtn').innerText = `Confirm COD Order — Rs. ${grand.toLocaleString()}`;
+    document.getElementById('itemCount').innerText = cart.length;
+  }
+
+  function openWhatsApp(e) {
+    e.preventDefault();
+    const pageUrl = window.location.href;
+    const itemsText = cart.map((it, idx) => `${idx + 1}) ${it.gender} - ${it.color} - Size ${it.size} (Rs. ${it.price})`).join('\n');
+    const msg = `Assalam-o-Alaikum! Mujhe is product ka order aur confirm karna hai: ${pageUrl}\n\nSelected Items:\n${itemsText}`;
+    const host = "https://" + "api." + "whatsapp.com";
+    const path = "/send?phone=" + WHATSAPP_NUM + "&text=" + encodeURIComponent(msg);
+    window.open(host + path, "_blank");
+
+  }
+
+
+
+  document.getElementById('orderForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const btn = document.getElementById('submitBtn');
+    btn.disabled = true;
+    btn.innerText = "Order Submit Ho Raha Hai...";
+
+    const subTotal = cart.reduce((sum, it) => sum + it.price, 0);
+    const grand = subTotal + DELIVERY_FEE;
+    const summaryStr = cart.map(it => `${it.gender} (${it.color}, Size ${it.size} - Rs.${it.price})`).join(" + ");
+
+    if (typeof fbq === 'function') {
+      fbq('track', 'Purchase', { value: grand, currency: 'PKR' });
+    }
+
+    const data = {
+      date: new Date().toLocaleString(),
+      product: `School Sweaters (${cart.length} Items)`,
+      package: `${summaryStr} | Total: Rs. ${grand} (Incl. 250 Delivery)`,
+      name: document.getElementById('custName').value,
+      phone: document.getElementById('custPhone').value,
+      city: document.getElementById('custCity').value,
+      address: document.getElementById('custAddress').value
+    };
+
+    fetch(SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(data)
+    }).then(() => {
+      document.getElementById('orderForm').style.display = 'none';
+      document.getElementById('successBox').style.display = 'block';
+    }).catch(() => {
+      btn.disabled = false;
+      btn.innerText = "Dobara Koshish Karein";
+    });
+  });
+
+  renderCart();
 </script>
 </body>
 </html>
